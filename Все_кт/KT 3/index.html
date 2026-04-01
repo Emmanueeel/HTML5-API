@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>КТ №3 IndexedDB</title>
+    <style>
+        table{
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td{
+            border: 1px solid;
+            padding: 8px;
+            text-align: left;
+        }
+        .action{
+            color: blue;
+            cursor: pointer;
+            text-decoration: underline;
+            margin: 0 5px;
+        }
+        .form-group{
+            margin: 10px 0;
+        }
+        button{
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        .editable{
+            background-color: #f9f9f9;
+        }
+        .editable:focus{
+            background-color: #fff;
+            outline: 1px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="form-group">
+            <label>Имя: <input type="text" id="nameInput" placeholder="Введите имя"></label>
+        </div>
+        <div class="form-group">
+            <label>Фамилия: <input type="text" id="surnameInput" placeholder="Введите фамилию"></label>
+        </div>
+        <div class="form-group">
+            <label>Email: <input type="email" id="emailInput" placeholder="Введите email"></label>
+        </div>
+        <button onclick="saveItem()">Сохранить</button>
+    </div>    
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Имя</th>
+                <th>Фамилия</th>
+                <th>Email</th>
+                <th>Изменить</th>
+                <th>Удалить</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+
+    <script>
+        let db;
+        const tableName = 'people';
+        const dbName = 'MyDatabase';
+        const dbVersion = 1;
+        
+        // Задание 1: Открытие соединения с базой данных
+        const request = indexedDB.open(dbName, dbVersion);
+        
+        request.onupgradeneeded = function(event){
+            console.log('onupgradeneeded выполняется');
+            db = event.target.result;
+            if(!db.objectStoreNames.contains(tableName)){
+                const objectStore = db.createObjectStore(tableName,{ 
+                    keyPath: 'id', 
+                    autoIncrement: true 
+                });
+                objectStore.createIndex('name', 'name', { unique: false });
+                objectStore.createIndex('surname', 'surname', { unique: false });
+                objectStore.createIndex('email', 'email', { unique: true });
+                console.log(`Таблица ${tableName} создана`);
+            }
+        };
+        
+        request.onsuccess = function(event){
+            console.log('onsuccess выполняется');
+            db = event.target.result;
+            updateTable();
+        };
+        
+        request.onerror = function(event){
+            console.error('Ошибка при открытии базы данных:', event.target.error);
+            alert('Не удалось подключиться к базе данных');
+        };
+        
+        // Задание 2: Функция updateTable - перерисовка таблицы
+        function updateTable(){
+            if(!db){
+                console.error('База данных не инициализирована');
+                return;
+            }
+            
+            const transaction = db.transaction([tableName], 'readonly');
+            const objectStore = transaction.objectStore(tableName);
+            const request = objectStore.getAll();
+            
+            request.onsuccess = function(event){
+                const data = event.target.result;
+                const tbody = document.querySelector('#dataTable tbody');
+                tbody.innerHTML = '';
+                
+                if(data.length === 0){
+                    const row = tbody.insertRow();
+                    const cell = row.insertCell();
+                    cell.colSpan = 6;
+                    cell.textContent = 'Нет данных';
+                    cell.style.textAlign = 'center';
+                    return;
+                }
+                
+                data.forEach(item =>{
+                    const row = tbody.insertRow();
+                    
+                    // ID ячейка (не редактируемая)
+                    const cellId = row.insertCell();
+                    cellId.textContent = item.id;
+                    
+                    // Имя ячейка (редактируемая)
+                    const cellName = row.insertCell();
+                    cellName.textContent = item.name;
+                    cellName.contentEditable = true;
+                    cellName.className = 'editable';
+                    cellName.setAttribute('data-field', 'name');
+                    cellName.setAttribute('data-id', item.id);
+                    
+                    // Фамилия ячейка (редактируемая)
+                    const cellSurname = row.insertCell();
+                    cellSurname.textContent = item.surname;
+                    cellSurname.contentEditable = true;
+                    cellSurname.className = 'editable';
+                    cellSurname.setAttribute('data-field', 'surname');
+                    cellSurname.setAttribute('data-id', item.id);
+                    
+                    // Email ячейка (редактируемая)
+                    const cellEmail = row.insertCell();
+                    cellEmail.textContent = item.email;
+                    cellEmail.contentEditable = true;
+                    cellEmail.className = 'editable';
+                    cellEmail.setAttribute('data-field', 'email');
+                    cellEmail.setAttribute('data-id', item.id);
+                    
+                    // Ячейка с кнопкой "Изменить"
+                    const cellUpdate = row.insertCell();
+                    const updateSpan = document.createElement('span');
+                    updateSpan.textContent = 'Изменить';
+                    updateSpan.className = 'action';
+                    updateSpan.onclick = (function(id) {
+                        return function() {
+                            updateItem(id);
+                        };
+                    })(item.id);
+                    cellUpdate.appendChild(updateSpan);
+                    
+                    // Ячейка с кнопкой "Удалить"
+                    const cellDelete = row.insertCell();
+                    const deleteSpan = document.createElement('span');
+                    deleteSpan.textContent = 'Удалить';
+                    deleteSpan.className = 'action';
+                    deleteSpan.onclick = (function(id) {
+                        return function() {
+                            deleteItem(id);
+                        };
+                    })(item.id);
+                    cellDelete.appendChild(deleteSpan);
+                });
+            };
+            
+            request.onerror = function(event){
+                console.error('Ошибка при получении данных:', event.target.error);
+                alert('Ошибка при загрузке данных');
+            };
+        }
+        
+        // Задание 3: Функция saveItem - сохранение новой записи
+        function saveItem(){
+            if(!db){
+                console.error('База данных не инициализирована');
+                alert('База данных не инициализирована');
+                return;
+            }
+            
+            const name = document.getElementById('nameInput').value.trim();
+            const surname = document.getElementById('surnameInput').value.trim();
+            const email = document.getElementById('emailInput').value.trim();
+            
+            // Проверка на заполнение всех полей
+            if (!name || !surname || !email){
+                alert('Пожалуйста, заполните все поля: имя, фамилию и email');
+                return;
+            }
+            
+            // Проверка формата email
+            const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Пожалуйста, введите корректный email (например: user@example.com)');
+                return;
+            }
+            
+            const newItem = {
+                name: name,
+                surname: surname,
+                email: email
+            };
+            
+            const transaction = db.transaction([tableName], 'readwrite');
+            const objectStore = transaction.objectStore(tableName);
+            const request = objectStore.add(newItem);
+            
+            request.onsuccess = function(event){
+                // Очищаем поля ввода
+                document.getElementById('nameInput').value = '';
+                document.getElementById('surnameInput').value = '';
+                document.getElementById('emailInput').value = '';
+                
+                alert('✓ Запись успешно добавлена');
+                updateTable();
+            };
+            
+            request.onerror = function(event){
+                console.error('Ошибка при добавлении записи:', event.target.error);
+                if (event.target.error.name === 'ConstraintError') {
+                    alert('✗ Ошибка: Запись с таким email уже существует');
+                } else {
+                    alert('✗ Ошибка при добавлении записи');
+                }
+            };
+        }
+        
+        // Задание 4: Функция updateItem - изменение записи по ключу
+        function updateItem(key){
+            if (!db) {
+                console.error('База данных не инициализирована');
+                alert('База данных не инициализирована');
+                return;
+            }
+            
+            // Находим строку по ключу
+            let targetRow = null;
+            const rows = document.querySelectorAll('#dataTable tbody tr');
+            
+            for(let row of rows){
+                const firstCell = row.cells[0];
+                if(firstCell && parseInt(firstCell.textContent) === key){
+                    targetRow = row;
+                    break;
+                }
+            }
+            
+            if(!targetRow){
+                console.error('Строка не найдена');
+                alert('Ошибка: запись не найдена');
+                return;
+            }
+            
+            const name = targetRow.cells[1].textContent.trim();
+            const surname = targetRow.cells[2].textContent.trim();
+            const email = targetRow.cells[3].textContent.trim();
+            
+            // Проверка на пустые значения
+            if (!name || !surname || !email) {
+                alert('Ошибка: Имя, фамилия и email не могут быть пустыми');
+                return;
+            }
+            
+            // Проверка формата email
+            const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Ошибка: Пожалуйста, введите корректный email (например: user@example.com)');
+                return;
+            }
+            
+            const updatedItem = {
+                id: key,
+                name: name,
+                surname: surname,
+                email: email
+            };
+            
+            const transaction = db.transaction([tableName], 'readwrite');
+            const objectStore = transaction.objectStore(tableName);
+            const request = objectStore.put(updatedItem);
+            
+            request.onsuccess = function(event){
+                alert('✓ Запись успешно обновлена');
+                updateTable();
+            };
+            
+            request.onerror = function(event){
+                console.error('Ошибка при обновлении записи:', event.target.error);
+                if (event.target.error.name === 'ConstraintError') {
+                    alert('✗ Ошибка: Запись с таким email уже существует');
+                } else {
+                    alert('✗ Ошибка при обновлении записи');
+                }
+            };
+        }
+        
+        // Задание 5: Функция deleteItem - удаление записи по ключу
+        function deleteItem(key){
+            if(!db){
+                console.error('База данных не инициализирована');
+                alert('База данных не инициализирована');
+                return;
+            }
+            
+            if(!confirm('Вы уверены, что хотите удалить эту запись?')){
+                return;
+            }
+            
+            const transaction = db.transaction([tableName], 'readwrite');
+            const objectStore = transaction.objectStore(tableName);
+            const request = objectStore.delete(key);
+            
+            request.onsuccess = function(event) {
+                alert('✓ Запись успешно удалена');
+                updateTable();
+            };
+            
+            request.onerror = function(event){
+                console.error('Ошибка при удалении записи:', event.target.error);
+                alert('✗ Ошибка при удалении записи');
+            };
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameInput = document.getElementById('nameInput');
+            const surnameInput = document.getElementById('surnameInput');
+            const emailInput = document.getElementById('emailInput');
+            
+            if(nameInput) {
+                nameInput.addEventListener('keypress', function(e) {
+                    if(e.key === 'Enter') {
+                        surnameInput.focus();
+                    }
+                });
+            }
+            
+            if(surnameInput) {
+                surnameInput.addEventListener('keypress', function(e) {
+                    if(e.key === 'Enter') {
+                        emailInput.focus();
+                    }
+                });
+            }
+            
+            if(emailInput) {
+                emailInput.addEventListener('keypress', function(e) {
+                    if(e.key === 'Enter') {
+                        saveItem();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

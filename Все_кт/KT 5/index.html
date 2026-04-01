@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>КТ №5. Multimedia Studio | Apple Design</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100;14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="apple-container">
+        <nav class="apple-nav">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="white"/>
+                    </svg>
+                    <span>Multimedia Studio</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="active">Медиаплеер</a>
+                    <a href="#">Анимация</a>
+                    <a href="#">Редактор</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="apple-main">
+            <div class="hero">
+                <h1 class="hero-title">Творческая студия</h1>
+                <p class="hero-subtitle">Аудио, видео, анимация и редактирование изображений в одном месте</p>
+            </div>
+
+            <div class="apple-grid">
+                <!-- Секция 1: Аудио и Видео -->
+                <div class="apple-card media-card">
+                    <div class="card-header">
+                        <div class="icon-badge">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 10v4c0 1.1.9 2 2 2h2l4 4V6l-4 4H5c-1.1 0-2 .9-2 2z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                <path d="M15 8c1.5 1 2 2.5 2 4s-.5 3-2 4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            </svg>
+                        </div>
+                        <h2>Аудиоплеер</h2>
+                    </div>
+                    <div class="media-player">
+                        <audio id="audioPlayer">
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        </audio>
+                        <div class="player-controls">
+                            <button id="audioPlayBtn" class="control-btn play-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <button id="audioPauseBtn" class="control-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                                </svg>
+                            </button>
+                            <button id="audioStopBtn" class="control-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6 6h12v12H6z"/>
+                                </svg>
+                            </button>
+                            <div class="volume-slider">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 10v4c0 1.1.9 2 2 2h2l4 4V6l-4 4H5c-1.1 0-2 .9-2 2z"/>
+                                </svg>
+                                <input type="range" id="audioVolume" min="0" max="1" step="0.01" value="0.7">
+                            </div>
+                            <span id="audioTime" class="time-display">0:00 / 0:00</span>
+                        </div>
+                    </div>
+
+                    <div class="card-header" style="margin-top: 24px;">
+                        <div class="icon-badge">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 6h16v12H4V6z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                <path d="M8 4v2M16 4v2" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <h2>Видеоплеер</h2>
+                    </div>
+                    <div class="media-player">
+                        <video id="videoPlayer" poster="https://images.unsplash.com/photo-1536240476400-b3aa8b3e2f8a?w=800">
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                        </video>
+                        <div class="player-controls">
+                            <button id="videoPlayBtn" class="control-btn play-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <button id="videoPauseBtn" class="control-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                                </svg>
+                            </button>
+                            <button id="videoStopBtn" class="control-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6 6h12v12H6z"/>
+                                </svg>
+                            </button>
+                            <div class="volume-slider">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 10v4c0 1.1.9 2 2 2h2l4 4V6l-4 4H5c-1.1 0-2 .9-2 2z"/>
+                                </svg>
+                                <input type="range" id="videoVolume" min="0" max="1" step="0.01" value="0.7">
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <span>Прогресс</span>
+                            <input type="range" id="videoProgress" min="0" max="100" value="0">
+                            <span id="videoTime" class="time-display">0:00 / 0:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Секция 2: Canvas анимация -->
+                <div class="apple-card animation-card">
+                    <div class="card-header">
+                        <div class="icon-badge">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            </svg>
+                        </div>
+                        <h2>Интерактивная анимация</h2>
+                    </div>
+                    <canvas id="animationCanvas" width="600" height="400"></canvas>
+                    <div class="animation-tools">
+                        <div class="tool-group">
+                            <button id="startAnimation" class="apple-btn primary-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                                Старт
+                            </button>
+                            <button id="stopAnimation" class="apple-btn secondary-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6 6h12v12H6z"/>
+                                </svg>
+                                Стоп
+                            </button>
+                            <button id="addBallBtn" class="apple-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                                Добавить
+                            </button>
+                            <button id="removeBallBtn" class="apple-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14"/>
+                                </svg>
+                                Удалить
+                            </button>
+                            <button id="clearBallsBtn" class="apple-btn danger-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                </svg>
+                                Очистить
+                            </button>
+                        </div>
+                        <div class="tool-group">
+                            <div class="slider-control">
+                                <span>Скорость</span>
+                                <input type="range" id="speedControl" min="0" max="3" step="0.1" value="1">
+                                <span id="speedValue" class="value-badge">1.0</span>
+                            </div>
+                            <div class="slider-control">
+                                <span>Размер</span>
+                                <input type="range" id="sizeControl" min="10" max="50" step="1" value="20">
+                                <span id="sizeValue" class="value-badge">20</span>
+                            </div>
+                            <div class="color-control">
+                                <span>Цвет</span>
+                                <input type="color" id="colorControl" value="#007AFF">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="apple-hint">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+                        <span>Кликните на холст, чтобы добавить мяч в точку клика</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секция 3: Редактор изображений -->
+            <div class="apple-card full-width image-editor">
+                <div class="card-header">
+                    <div class="icon-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <circle cx="8.5" cy="11.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M21 15l-5-4-3 3-4-4-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <h2>Редактор изображений</h2>
+                </div>
+
+                <div class="image-workspace">
+                    <div class="image-canvas-area">
+                        <canvas id="imageCanvas" width="500" height="400"></canvas>
+                        <div class="image-actions">
+                            <button id="saveImageBtn" class="apple-btn primary-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                                    <path d="M17 21v-8H7v8M7 3v5h8"/>
+                                </svg>
+                                Сохранить
+                            </button>
+                            <button id="resetImageBtn" class="apple-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                Сбросить
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="image-controls-panel">
+                        <div class="control-section">
+                            <h3>Загрузка</h3>
+                            <label class="apple-file-input">
+                                <input type="file" id="imageUpload" accept="image/*">
+                                <span>Выбрать изображение</span>
+                            </label>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Размер</h3>
+                            <div class="slider-control">
+                                <span>Ширина</span>
+                                <input type="range" id="imgWidth" min="50" max="800" step="10" value="500">
+                                <span id="widthValue" class="value-badge">500</span>
+                            </div>
+                            <div class="slider-control">
+                                <span>Высота</span>
+                                <input type="range" id="imgHeight" min="50" max="800" step="10" value="400">
+                                <span id="heightValue" class="value-badge">400</span>
+                            </div>
+                            <button id="applySizeBtn" class="apple-btn small">Применить</button>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Обрезка</h3>
+                            <div class="slider-control">
+                                <span>X (%)</span>
+                                <input type="range" id="cropX" min="0" max="100" value="0">
+                                <span id="cropXValue" class="value-badge">0</span>
+                            </div>
+                            <div class="slider-control">
+                                <span>Y (%)</span>
+                                <input type="range" id="cropY" min="0" max="100" value="0">
+                                <span id="cropYValue" class="value-badge">0</span>
+                            </div>
+                            <div class="slider-control">
+                                <span>Ширина (%)</span>
+                                <input type="range" id="cropW" min="10" max="100" value="100">
+                                <span id="cropWValue" class="value-badge">100</span>
+                            </div>
+                            <div class="slider-control">
+                                <span>Высота (%)</span>
+                                <input type="range" id="cropH" min="10" max="100" value="100">
+                                <span id="cropHValue" class="value-badge">100</span>
+                            </div>
+                            <button id="applyCropBtn" class="apple-btn small">Обрезать</button>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Фильтры</h3>
+                            <div class="filter-buttons">
+                                <button class="filter-chip" data-filter="normal">Обычный</button>
+                                <button class="filter-chip" data-filter="grayscale">Ч/Б</button>
+                                <button class="filter-chip" data-filter="sepia">Сепия</button>
+                                <button class="filter-chip" data-filter="invert">Инверсия</button>
+                                <button class="filter-chip" data-filter="brightness">Яркость</button>
+                                <button class="filter-chip" data-filter="contrast">Контраст</button>
+                            </div>
+                            <div class="slider-control" id="brightnessSlider" style="display:none;">
+                                <span>Яркость</span>
+                                <input type="range" id="brightnessValue" min="0" max="200" value="100">
+                                <span id="brightnessDisplay" class="value-badge">100</span>
+                            </div>
+                            <div class="slider-control" id="contrastSlider" style="display:none;">
+                                <span>Контраст</span>
+                                <input type="range" id="contrastValue" min="0" max="200" value="100">
+                                <span id="contrastDisplay" class="value-badge">100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="apple-hint" id="imageStatus">
+                    📸 Загрузите изображение для начала работы
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

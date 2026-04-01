@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КТ №11. Web Workers, Notifications API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card">
+    <div class="grid-3">
+        <div class="panel">
+            <h2>История навигации</h2>
+            <div class="nav-buttons">
+                <button id="backBtn" class="primary">← Назад</button>
+                <button id="forwardBtn" class="primary">Вперед →</button>
+                <button id="pushPageBtn">➕ Добавить шаг</button>
+            </div>
+            <div class="history-info" id="historyInfo">
+                <p><span class="badge">текущий state</span> <strong id="currentStateLabel">index: 0 (главная)</strong></p>
+                <p><span class="badge">длина истории</span> <strong id="historyLengthLabel">1</strong> записей</p>
+            </div>
+        </div>
+        <div class="panel">
+            <h2>Canvas - анимация</h2>
+            <canvas id="gameCanvas" width="300" height="200"></canvas>
+            <div class="canvas-controls">
+                <button id="toggleAnimationBtn">Пауза</button>
+                <button id="addCircleBtn">➕ Добавить круг</button>
+                <button id="clearCirclesBtn">очистить</button>
+            </div>
+        </div>
+        <div class="panel">
+            <h2>Web Worker</h2>
+            <p style="margin:0 0 12px">Вычислить сумму чисел до <strong>N</strong></p>
+            <div class="worker-field">
+                <input type="number" id="workerInput" value="500000000" min="1000" max="2000000000" step="1000000">
+                <button id="runWorkerBtn" class="primary">Запустить</button>
+            </div>
+            <div class="worker-result" id="workerResult">
+                Пока нет результата
+            </div>
+        </div>
+    </div>
+    <div class="status-bar" id="globalStatus">
+        <span>Система готова</span>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

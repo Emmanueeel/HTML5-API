@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание «КТ №8. Органайзер задач с Drag & Drop»</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="zen-container">
+        <header class="zen-header">
+            <div class="header-decoration">
+                <span class="kanji">禅</span>
+                <span class="kanji-separator">✦</span>
+                <span class="kanji">心</span>
+            </div>
+            <h1 class="zen-title">
+                <span class="title-ru">Органайзер задач</span>
+                
+            </h1>
+            <p class="zen-subtitle">гармония · фокус · завершение</p>
+        </header>
+
+        <div class="add-task-zen">
+            <div class="input-wrapper">
+                <input type="text" id="taskInput" placeholder="Введите название задачи..." autocomplete="off">
+                <span class="input-focus-line"></span>
+            </div>
+            <button id="addTaskBtn" class="zen-btn">
+                <span class="btn-icon">✧</span>
+                <span class="btn-text">Добавить задачу</span>
+            </button>
+        </div>
+
+        <div class="kanban-board">
+            <div class="kanban-column" data-column="todo">
+                <div class="column-header">
+                    <div class="column-icon">📋</div>
+                    <h2 class="column-title">К выполнению</h2>
+                    <span class="column-subtitle">ожидает</span>
+                    <span class="task-count" id="todo-count">0</span>
+                </div>
+                <div class="column-content" id="todo-content" 
+                        ondragover="dragOver(event)" 
+                        ondragenter="dragEnter(event)"
+                        ondragleave="dragLeave(event)"
+                        ondrop="drop(event)">
+                </div>
+            </div>
+
+            <div class="kanban-column" data-column="inprogress">
+                <div class="column-header">
+                    <div class="column-icon">⚡</div>
+                    <h2 class="column-title">В процессе</h2>
+                    <span class="column-subtitle">работаю</span>
+                    <span class="task-count" id="inprogress-count">0</span>
+                </div>
+                <div class="column-content" id="inprogress-content"
+                        ondragover="dragOver(event)" 
+                        ondragenter="dragEnter(event)"
+                        ondragleave="dragLeave(event)"
+                        ondrop="drop(event)">
+                </div>
+            </div>
+
+            <div class="kanban-column" data-column="done">
+                <div class="column-header">
+                    <div class="column-icon">🌸</div>
+                    <h2 class="column-title">Выполнено</h2>
+                    <span class="column-subtitle">завершено</span>
+                    <span class="task-count" id="done-count">0</span>
+                </div>
+                <div class="column-content" id="done-content"
+                        ondragover="dragOver(event)" 
+                        ondragenter="dragEnter(event)"
+                        ondragleave="dragLeave(event)"
+                        ondrop="drop(event)">
+                </div>
+            </div>
+        </div>
+
+        <div class="zen-footer">
+            <div class="footer-decoration">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <p class="zen-quote">«Маленькие шаги ведут к великим свершениям»</p>
+            <p class="zen-quote-en">Progress over perfection</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

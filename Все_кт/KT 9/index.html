@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КТ №9. Управление устройствами</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Управление устройствами</h1>
+        </header>
+        <section class="card">
+            <h2>📂 Загрузка файлов (FileReader API)</h2>
+            <div class="file-upload-area">
+                <input type="file" id="fileInput" accept="image/*" multiple>
+                <label for="fileInput" class="file-label">
+                    <span>Выберите файлы или перетащите его сюда</span>
+                </label>
+            </div>
+            <div id="filePreview" class="preview-container"></div>
+            <div id="fileStatus" class="status-message"></div>
+        </section>
+        <section class="card">
+            <h2>✋ Drag & Drop область</h2>
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <p>Перетащите файлы сюда</p>
+                    <small>Поддерживаются изображения</small>
+                </div>
+            </div>
+            <div id="dropPreview" class="preview-container"></div>
+            <div id="dropStatus" class="status-message"></div>
+        </section>
+        <section class="card">
+            <h2>📍 Геолокация</h2>
+            <button id="getLocationBtn" class="btn-primary">
+                Получить местоположение
+            </button>
+            <div id="locationInfo" class="info-box"></div>
+            <div id="locationStatus" class="status-message"></div>
+        </section>
+        <section class="card">
+            <h2>📷 Веб-камера</h2>
+            <div class="camera-container">
+                <video id="video" autoplay playsinline class="hidden"></video>
+                <canvas id="canvas" class="hidden"></canvas>
+                <div class="camera-controls">
+                    <button id="startCameraBtn" class="btn-primary">
+                        Запустить камеру
+                    </button>
+                    <button id="takePhotoBtn" class="btn-secondary hidden">
+                        Сделать фото
+                    </button>
+                    <button id="downloadPhotoBtn" class="btn-success hidden">
+                        Скачать фото
+                    </button>
+                </div>
+            </div>
+            <div id="photoPreview" class="preview-container"></div>
+            <div id="cameraStatus" class="status-message"></div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

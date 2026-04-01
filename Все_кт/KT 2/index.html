@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>КТ №2. WebStorage с использованием HTML-таблицы</title>
+    <style>
+        table{
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td{
+            border: 1px solid;
+            padding: 8px;
+            text-align: left;
+        }
+        .delete-btn{
+            color: red;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .controls{
+            margin: 20px 0;
+        }
+        .empty-message{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <input type="text" id="newKey" placeholder="Ключ">
+        <input type="text" id="newValue" placeholder="Значение">
+        <button onclick="saveItemFromInputs()">Сохранить</button>
+        <select id="storageSelector" onchange="getStorage()">
+            <option value="local">Локальное хранилище (localStorage)</option>
+            <option value="session">Сессионное хранилище (sessionStorage)</option>
+        </select>
+        <button onclick="clearStorage()">Очистить хранилище</button>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Ключ</th>
+                <th>Значение</th>
+                <th>Удалить</th>
+            </tr>
+        </thead>
+        <tbody id="dataTable">
+        </tbody>
+    </table>
+    
+    <script>
+        let currentStorage;
+        
+        function deleteItem(key) {
+            if (confirm(`Удалить запись "${key}"?`)) {
+                currentStorage.removeItem(key);
+                updateTable();
+            }
+        }
+        
+        // Задание 1: Функция updateTable
+        function updateTable() {
+            const tbody = document.getElementById('dataTable');
+            // Очищаем таблицу (удаляем все tr в tbody)
+            tbody.innerHTML = '';
+            
+            // Проверяем, есть ли данные в хранилище
+            if (currentStorage.length === 0) {
+                const emptyRow = document.createElement('tr');
+                const emptyCell = document.createElement('td');
+                emptyCell.colSpan = 3;
+                emptyCell.textContent = 'emptyHeader';
+                emptyCell.className = 'empty-message';
+                emptyRow.appendChild(emptyCell);
+                tbody.appendChild(emptyRow);
+                return;
+            }
+            
+            for (let i = 0; i < currentStorage.length; i++) {
+                const key = currentStorage.key(i);
+                const value = currentStorage.getItem(key);
+                
+                const row = document.createElement('tr');
+                
+                // Ячейка с ключом
+                const keyCell = document.createElement('td');
+                keyCell.textContent = key;
+                row.appendChild(keyCell);
+                
+                // Ячейка со значением
+                const valueCell = document.createElement('td');
+                valueCell.textContent = value;
+                row.appendChild(valueCell);
+                
+                const deleteCell = document.createElement('td');
+                const deleteSpan = document.createElement('span');
+                deleteSpan.textContent = 'X';
+                deleteSpan.className = 'delete-btn';
+                deleteSpan.onclick = (function(k) {
+                    return function() {
+                        deleteItem(k);
+                    };
+                })(key);
+                deleteCell.appendChild(deleteSpan);
+                row.appendChild(deleteCell);
+                
+                tbody.appendChild(row);
+            }
+        }
+        
+        // Задание 2: Функция getStorage
+        function getStorage() {
+            const selector = document.getElementById('storageSelector');
+            const storageType = selector.value;
+            
+            if (storageType === 'local') {
+                currentStorage = localStorage;
+            } else if (storageType === 'session') {
+                currentStorage = sessionStorage;
+            }
+            
+            updateTable();
+        }
+        
+        // Задание 3: Функция saveItem
+        function saveItem(key, value) {
+            if (!key || !value) {
+                alert('Ключ и значение не могут быть пустыми!');
+                return false;
+            }
+            
+            currentStorage.setItem(key, value);
+            
+            updateTable();
+            return true;
+        }
+        
+        function saveItemFromInputs() {
+            const keyInput = document.getElementById('newKey');
+            const valueInput = document.getElementById('newValue');
+            const key = keyInput.value.trim();
+            const value = valueInput.value.trim();
+            
+            if (saveItem(key, value)) {
+                keyInput.value = '';
+                valueInput.value = '';
+                keyInput.focus();
+            }
+        }
+        
+        // Задание 4: Функция clearStorage
+        function clearStorage() {
+            const isConfirmed = confirm('Вы уверены, что хотите полностью очистить локальное хранилище?');
+            
+            if (isConfirmed) {
+                currentStorage.clear();
+                updateTable();
+            }
+        }
+        
+        // Задание 1: Добавляем updateTable как обработчик события onload текущего окна
+        window.onload = updateTable;
+
+        (function init() {
+            currentStorage = localStorage;
+            const selector = document.getElementById('storageSelector');
+            if (selector) {
+                selector.value = 'local';
+            }
+            
+            const keyInput = document.getElementById('newKey');
+            const valueInput = document.getElementById('newValue');
+            
+            if (keyInput) {
+                keyInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        valueInput.focus();
+                    }
+                });
+            }
+            
+            if (valueInput) {
+                valueInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        saveItemFromInputs();
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

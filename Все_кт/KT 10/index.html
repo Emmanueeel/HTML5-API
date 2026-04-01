@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание «КТ №10. Мини-SPA без фреймворков»</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">⚜️</div>
+                <div class="logo-text">
+                    <span class="logo-name">Maison</span>
+                    <span class="logo-slogan">Élégance</span>
+                </div>
+            </div>
+            <nav>
+                <a href="/" data-page="home">Главная</a>
+                <a href="/about" data-page="about">О нас</a>
+                <a href="/contacts" data-page="contacts">Контакты</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Меню">☕</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div id="page-container" class="page-container">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Maison Élégance</h4>
+                    <p>Французский шарм в каждой детали</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Следите за нами</h4>
+                    <div class="social-links">
+                        <a href="#">Instagram</a>
+                        <a href="#">Pinterest</a>
+                        <a href="#">Facebook</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>+7 (495) 123-45-67<br>bonjour@maison-elegance.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Maison Élégance — Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

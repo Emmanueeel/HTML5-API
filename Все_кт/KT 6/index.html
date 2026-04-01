@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КТ №6. AJAX и Fetch API, WebSockets, Server-Sent Events</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    <div class="scan-line"></div>
+    
+    <header class="cyber-header">
+        <div class="glitch-container">
+            <h1 class="glitch" data-text=">_ NEONPUNK_API_DASHBOARD">>DASHBOARD</h1>
+        </div>
+        <div class="terminal-prompt">
+            <span class="prompt-sign">$</span> 
+            <span class="prompt-text">system_initialized --status=online --protocol=v2.0</span>
+            <span class="cursor">_</span>
+        </div>
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="led green"></span>
+                <span>SYSTEM: ONLINE</span>
+            </div>
+            <div class="status-item">
+                <span class="led yellow"></span>
+                <span>ENCRYPTION: ACTIVE</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- FETCH API SECTION -->
+        <div class="cyber-card" data-card="fetch">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">📡</span>
+                    <h2>FETCH_API::REST</h2>
+                </div>
+                <div class="card-badge">ACTIVE</div>
+            </div>
+            <div class="controls">
+                <div class="select-wrapper">
+                    <select id="resourceSelect">
+                        <option value="users">[USERS]</option>
+                        <option value="posts">[POSTS]</option>
+                        <option value="comments">[COMMENTS]</option>
+                        <option value="albums">[ALBUMS]</option>
+                        <option value="todos">[TODOS]</option>
+                    </select>
+                </div>
+                <button id="loadDataBtn" class="cyber-btn">
+                    <span class="btn-content">>_ LOAD_DATA</span>
+                </button>
+                <button id="clearDataBtn" class="cyber-btn secondary">
+                    <span class="btn-content">>_ CLEAR</span>
+                </button>
+            </div>
+            <div class="data-container" id="apiDataContainer">
+                <div class="placeholder-text">
+                    <span class="blink">█</span> AWAITING_DATA_INPUT...
+                </div>
+            </div>
+        </div>
+
+        <!-- WEBSOCKET CHAT SECTION -->
+        <div class="cyber-card" data-card="ws">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">🔌</span>
+                    <h2>WEBSOCKET::CHAT</h2>
+                </div>
+                <div class="card-badge" id="wsBadge">CONNECTING</div>
+            </div>
+            <div class="status-line" id="wsStatusLine">
+                <span class="status-led red" id="wsLed"></span>
+                <span class="status-text" id="wsStatusText">[INITIALIZING_CONNECTION...]</span>
+            </div>
+            <div class="message-container" id="chatMessages">
+                <div class="message system">
+                    <span class="timestamp">[SYS]</span>
+                    <span class="content">>_ WELCOME_TO_NEONPUNK_CHAT_PROTOCOL</span>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder=">_ ENCRYPT_MESSAGE_HERE..." disabled>
+                <button id="sendMessageBtn" class="cyber-btn small" disabled>
+                    <span class="btn-content">>> SEND</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SERVER-SENT EVENTS SECTION -->
+        <div class="cyber-card" data-card="sse">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">⚡</span>
+                    <h2>SSE::EVENT_STREAM</h2>
+                </div>
+                <div class="card-badge" id="sseBadge">OFFLINE</div>
+            </div>
+            <div class="status-line" id="sseStatusLine">
+                <span class="status-led red" id="sseLed"></span>
+                <span class="status-text" id="sseStatusText">[STREAM_OFFLINE]</span>
+            </div>
+            <div class="controls mini">
+                <button id="connectSSEBtn" class="cyber-btn small">
+                    <span class="btn-content">>_ CONNECT_STREAM</span>
+                </button>
+                <button id="disconnectSSEBtn" class="cyber-btn small danger" disabled>
+                    <span class="btn-content">>_ DISCONNECT</span>
+                </button>
+            </div>
+            <div class="message-container" id="sseMessages">
+                <div class="message system">
+                    <span class="timestamp">[SSE]</span>
+                    <span class="content">>_ STREAM_OFFLINE. CLICK_CONNECT_TO_INITIALIZE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYSTEM STATUS PANEL -->
+        <div class="cyber-card" data-card="status">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">🖥️</span>
+                    <h2>SYSTEM::STATUS</h2>
+                </div>
+                <div class="card-badge">MONITOR</div>
+            </div>
+            <div class="status-grid">
+                <div class="status-entry">
+                    <span class="status-label">[FAKE_API]</span>
+                    <span class="status-value" id="apiStatus">ONLINE</span>
+                </div>
+                <div class="status-entry">
+                    <span class="status-label">[WEBSOCKET]</span>
+                    <span class="status-value" id="wsConnectionStatus">INIT</span>
+                </div>
+                <div class="status-entry">
+                    <span class="status-label">[SSE_STREAM]</span>
+                    <span class="status-value" id="sseConnectionStatus">OFFLINE</span>
+                </div>
+                <div class="status-entry">
+                    <span class="status-label">[PACKET_LOSS]</span>
+                    <span class="status-value" id="packetLoss">0%</span>
+                </div>
+            </div>
+            <div class="error-test">
+                <button id="simulateErrorBtn" class="cyber-btn danger">
+                    <span class="btn-content">⚠ SIMULATE_API_FAILURE</span>
+                </button>
+                <div class="error-log" id="errorLog">
+                    <span class="log-entry">>_ SYSTEM_LOG_READY</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
